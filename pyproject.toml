@@ -36,6 +36,7 @@ dependencies = [
     # Pin NumPy for Numba compatibility
     "numpy<2.3",
     # Database
+    "sqlalchemy>=2.0.41,<2.1",
     "alembic>=1.18.1",
     "pytz>=2025.2",
     "psycopg2-binary>=2.9.11",

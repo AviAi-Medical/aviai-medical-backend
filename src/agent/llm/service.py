@@ -2,6 +2,7 @@ import json
 import re
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
+from agent.history.service import get_session_history
 from agent.prompt.templates import STATIC_PROMPT
 from rich.console import Console
 from agent.llm.schema import LLMResponse
@@ -129,6 +130,9 @@ class LLMService:
         # Handle empty or invalid responses from LLM
         if not content or content.strip() in ["", "{}", "null", "None"]:
             console.log(f"[red]LLM returned empty/invalid response, using default[/red]")
+            console.log(f"Response metadata: {getattr(response, 'response_metadata', None)}")
+            # Drop this exchange: an empty assistant message makes later requests fail
+            del get_session_history(self.session_id).messages[-2:]
             return LLMResponse(
                 response="I'm sorry, could you please repeat your question?",
                 avatar_instructions="default",

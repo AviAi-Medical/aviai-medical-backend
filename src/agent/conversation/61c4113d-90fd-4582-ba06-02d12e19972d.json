@@ -1,0 +1,130 @@
+{
+    "conversation_history_id": "5f849a30-1960-4d28-ad84-2b2a68d7fc84",
+    "session_id": "61c4113d-90fd-4582-ba06-02d12e19972d",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [
+        {
+            "timestamp": 1796711842.198152,
+            "datetime": "2026-12-08T13:37:22.198152+07:00",
+            "user_query": "Hello, what brought you to hospital today?",
+            "response": "I've been having this pain in my stomach since last night, it just won't go away.",
+            "user_emotion": "default",
+            "voice_instructions": "Speak with a slightly worried, tired tone, moderate pace, soft volume as if slightly uncomfortable",
+            "avatar_instructions": "sad",
+            "llm_time": 6.27,
+            "tts_time": 2.51
+        },
+        {
+            "timestamp": 1796711862.363754,
+            "datetime": "2026-12-08T13:37:42.363754+07:00",
+            "user_query": "How and when did you first notice the airport domino pen?",
+            "response": "I'm sorry, what do you mean? I don't understand the question.",
+            "user_emotion": "default",
+            "voice_instructions": "Speak with a confused, slightly puzzled tone, soft volume, slower pace",
+            "avatar_instructions": "default",
+            "llm_time": 3.76,
+            "tts_time": 2.08
+        },
+        {
+            "timestamp": 1796711880.623043,
+            "datetime": "2026-12-08T13:38:00.623043+07:00",
+            "user_query": "How and when you first noticed the abdominal pain?",
+            "response": "It started last night, maybe around dinner time. It was just a dull ache at first, but it's gotten worse since then.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm but slightly uncomfortable tone, moderate pace, soft volume reflecting mild pain",
+            "avatar_instructions": "sad",
+            "llm_time": 3.74,
+            "tts_time": 3.43
+        },
+        {
+            "timestamp": 1796711900.0247,
+            "datetime": "2026-12-08T13:38:20.024700+07:00",
+            "user_query": "When did Pepin start?",
+            "response": "Sorry, do you mean the pain? Like I said, it started last night around dinner time.",
+            "user_emotion": "default",
+            "voice_instructions": "Slightly puzzled but patient tone, soft volume, moderate pace",
+            "avatar_instructions": "default",
+            "llm_time": 4.04,
+            "tts_time": 2.33
+        },
+        {
+            "timestamp": 1796711920.242124,
+            "datetime": "2026-12-08T13:38:40.242124+07:00",
+            "user_query": "Where exactly do you feel the pain? Can you point to it?",
+            "response": "It's right here, kind of around my belly button, but it feels like it's moved a bit lower to the right side now.",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, slightly pained tone, pointing gesture implied, moderate pace",
+            "avatar_instructions": "sad",
+            "llm_time": 6.31,
+            "tts_time": 3.38
+        },
+        {
+            "timestamp": 1796711944.491012,
+            "datetime": "2026-12-08T13:39:04.491012+07:00",
+            "user_query": "Just the pen stay there and move all over the stomach",
+            "response": "The pain stayed in that lower right area, it didn't move around to other parts of my stomach.",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, slightly confused tone, moderate pace",
+            "avatar_instructions": "default",
+            "llm_time": 4.39,
+            "tts_time": 2.92
+        },
+        {
+            "timestamp": 1796711960.703495,
+            "datetime": "2026-12-08T13:39:20.703495+07:00",
+            "user_query": "How would you disperse the pen?",
+            "response": "I'm sorry, could you please repeat your question?",
+            "user_emotion": "default",
+            "voice_instructions": "Speak with a calm, professional tone",
+            "avatar_instructions": "default",
+            "llm_time": 2.71,
+            "tts_time": 1.61
+        },
+        {
+            "timestamp": 1796711978.323077,
+            "datetime": "2026-12-08T13:39:38.323077+07:00",
+            "user_query": "How would you describe the pain?",
+            "response": "It's a sharp, kind of constant ache now. At first it was dull but now it's pretty sharp, especially if I move or press on it.",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, discomforted tone, slightly strained, moderate pace",
+            "avatar_instructions": "sad",
+            "llm_time": 4.36,
+            "tts_time": 5.06
+        },
+        {
+            "timestamp": 1796712008.338689,
+            "datetime": "2026-12-08T13:40:08.338689+07:00",
+            "user_query": "On a scale from 0 to 10, how bad is the pain at the moment? What is the worst it gets?",
+            "response": "Right now I'd say it's about a 6. But when it flares up, it gets to like an 8, really sharp.",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, slightly strained tone conveying discomfort, moderate pace",
+            "avatar_instructions": "sad",
+            "llm_time": 4.15,
+            "tts_time": 3.62
+        },
+        {
+            "timestamp": 1796712025.234988,
+            "datetime": "2026-12-08T13:40:25.234988+07:00",
+            "user_query": "Okay, thank you.",
+            "response": "Okay. Do you know what's wrong with me?",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, slightly anxious tone, moderate pace, as if waiting for reassurance",
+            "avatar_instructions": "default",
+            "llm_time": 3.9,
+            "tts_time": 2.02
+        },
+        {
+            "timestamp": 1796712040.791975,
+            "datetime": "2026-12-08T13:40:40.791975+07:00",
+            "user_query": "I will take note and give it to a doctor.",
+            "response": "Okay, thank you. I just hope it's nothing too serious.",
+            "user_emotion": "default",
+            "voice_instructions": "Soft, slightly worried tone, moderate pace",
+            "avatar_instructions": "fear",
+            "llm_time": 3.44,
+            "tts_time": 1.87
+        }
+    ],
+    "timestamp": "2026-12-08T13:37:04.898551+07:00"
+}

@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from typing import List, Literal, Optional, Dict, Any
 from pydantic import BaseModel, ValidationError
 from langchain_core.messages import SystemMessage, HumanMessage
+from agent.config import LLM_MODEL, LLM_BASE_URL, LLM_API_KEY
 
 
 # ===============================
@@ -312,9 +313,9 @@ def run_llm(
     model: str = "openai/gpt-4o-mini"
 ) -> LLMJudgement:
     chat = ChatOpenAI(
-        model=os.getenv("OPENROUTER_MODEL_NAME", model),
-        base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-        api_key=os.getenv("OPENROUTER_API_KEY"),
+        model=LLM_MODEL or model,
+        base_url=LLM_BASE_URL,
+        api_key=LLM_API_KEY,
         temperature=0.0
     )
 

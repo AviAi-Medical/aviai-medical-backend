@@ -9,7 +9,7 @@ from fastapi import WebSocket, WebSocketDisconnect
 from langchain_openai import ChatOpenAI
 import numpy as np
 from rich.console import Console
-from agent.config import LLM_MODEL, LLM_BASE_URL, LLM_API_KEY
+from agent.config import LLM_PROVIDER, LLM_MODEL, LLM_BASE_URL, LLM_API_KEY
 from agent.history.schema import ConversationHistoryResponse
 from agent.history.service import ConversationHistoryService, get_session_history
 from agent.models import get_tts, get_stt
@@ -75,14 +75,15 @@ class ConversationHandler:
                 model=os.environ.get("MODEL_NAME"),
             )
             # console.print(f"[green]✓ Using LM Studio with model: {model}[/green]")
-        else:  # default to openrouter
+        else:  # openrouter or val, as set in agent.config
             llm = ChatOpenAI(
                 model=LLM_MODEL,
                 base_url=LLM_BASE_URL,
                 api_key=LLM_API_KEY,
-                model_kwargs={"response_format": {"type": "json_object"}},
+                # VAL: rely on the prompt for JSON; parse_response tolerates extra text
+                model_kwargs={} if LLM_PROVIDER == "val" else {"response_format": {"type": "json_object"}},
             )
-            console.print(f"[green]Using OpenRouter model: {LLM_MODEL}[/green]")
+            console.print(f"[green]Using {LLM_PROVIDER} model: {LLM_MODEL}[/green]")
         
         chain = prompt | llm
         chat = RunnableWithMessageHistory(

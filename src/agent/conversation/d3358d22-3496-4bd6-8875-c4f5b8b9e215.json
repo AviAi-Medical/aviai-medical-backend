@@ -1,0 +1,8 @@
+{
+    "conversation_history_id": "fb4c4942-511a-4d66-b13e-8606b68c9f95",
+    "session_id": "d3358d22-3496-4bd6-8875-c4f5b8b9e215",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [],
+    "timestamp": "2026-12-10T19:17:53.699891+07:00"
+}
