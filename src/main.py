@@ -28,10 +28,18 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Cognitive Interview API", lifespan=lifespan)
 
-# CORS for frontend
+# CORS for frontend: comma-separated list in CORS_ORIGINS overrides the defaults
+CORS_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:3000,https://aviai-medical-frontend.onrender.com",
+    ).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Vite dev server
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
