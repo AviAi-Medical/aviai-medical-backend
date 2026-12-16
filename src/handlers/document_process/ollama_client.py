@@ -5,12 +5,35 @@ from .schema import DocumentLLMResp
 
 CHAT_URL = f"{LLM_BASE_URL.rstrip('/')}/chat/completions"
 
-SYSTEM_PROMPT = """You are scenario-DocExtractor. You extract metadata from documents.
+SYSTEM_PROMPT = """You are scenario-DocExtractor. You extract a structured patient record from a document.
 You MUST return a JSON object with exactly these fields:
 - "scenario_name": a short name for the scenario
-- "scenario_summary": a brief summary of the scenario
-- "character_name": the name of the main character
+- "scenario_summary": a one or two sentence summary of the scenario
+- "character_name": the full name of the patient
 - "gender": "male" or "female"
+- "scenario_data": an object with this structure:
+  {
+    "patient_identity": {
+      "title": string|null, "full_name": string, "age": number|null,
+      "date_of_birth": "YYYY-MM-DD"|null, "gender": string|null,
+      "height_cm": number|null, "weight_kg": number|null, "marital_status": string|null
+    },
+    "medical_history": {
+      "diagnosed_conditions": [string],
+      "allergies": {"status": string}
+    },
+    "medications": [
+      {"name": string, "dosage": string|null, "route": string|null,
+       "frequency": string|null, "indication": string|null}
+    ]
+  }
+
+Rules:
+- Copy values EXACTLY as written in the document (names, dates, numbers, doses). Never guess or invent.
+- If a value is not in the document, use null (or an empty list). Do not fill gaps.
+- Convert height/weight to cm/kg if given in other units.
+- OPTIONAL: only if the document describes the patient's mood or attitude in the interview, add "simulation_state": {"initial_mood": string, "initial_attitude": string, "rapport_level": integer 1-5, "triggers": {"increases_trust": [string], "decreases_trust": [string]}}. If the document says nothing about it, OMIT simulation_state entirely.
+- Include any other clearly structured information (e.g. social history, presenting complaint) as extra keys inside "scenario_data" using snake_case names, as strings or lists of strings.
 
 Return ONLY the JSON object. No extra text."""
 
@@ -33,9 +56,10 @@ async def extract_metadata(text: str) -> DocumentLLMResp:
         "model": LLM_MODEL,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Extract metadata from the following document:\n\n{text}"},
+            {"role": "user", "content": f"Extract the structured patient record from the following document:\n\n{text}"},
         ],
         "stream": False,
+        "temperature": 0,
         "response_format": {"type": "json_object"},
     }
     headers = {"Authorization": f"Bearer {LLM_API_KEY}"}

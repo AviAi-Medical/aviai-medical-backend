@@ -15,6 +15,7 @@ from agent.history.service import ConversationHistoryService, get_session_histor
 from agent.models import get_tts, get_stt
 from agent.llm.service import LLMService
 from agent.prompt.builder import PromptBuilder
+from scenario.record import initial_state
 from agent.session.service import SessionService, load_usecase_from_api_local, load_scenario_from_api
 from database.model import Session as DBSession
 from langchain_core.runnables.history import RunnableWithMessageHistory
@@ -49,22 +50,16 @@ class ConversationHandler:
         data = load_scenario_from_api(self.session.scenario_id, self.db)
 
         self.scenario_data = {
-            "personal_characteristics": data.get("personal_characteristics", ""),
-            "attitude_in_interview": data.get("attitude_in_interview", ""),
-            "rule_interview": data.get("rule_interview", ""),
-            "scenario_text": data.get("usecase_summary", ""),
             "character_name": data.get("character_name", ""),
-            "prompt_id": data.get("prompt_id", "")
+            "prompt_id": data.get("prompt_id", ""),
+            "scenario_data": data.get("scenario_data")
         }
 
         # Create session-specific LLM service with scenario data
         prompt = PromptBuilder(
             db=self.db,
-            personal_characteristics=self.scenario_data["personal_characteristics"],
-            attitude_in_interview=self.scenario_data["attitude_in_interview"],
-            rule_interview=self.scenario_data["rule_interview"],
-            scenario_text=self.scenario_data["scenario_text"],
-            prompt_id=self.scenario_data["prompt_id"]
+            prompt_id=self.scenario_data["prompt_id"],
+            scenario_data=self.scenario_data["scenario_data"]
         ).build()
 
         # Conditional LLM initialization based on provider
@@ -92,7 +87,11 @@ class ConversationHandler:
             input_messages_key="input",
             history_messages_key="history",
         )
-        self.llm_service = LLMService(chat, session_id=self.session.session_id)
+        self.llm_service = LLMService(
+            chat,
+            session_id=self.session.session_id,
+            initial_state=initial_state(self.scenario_data["scenario_data"]),
+        )
 
         # Use shared TTS and STT instances (pre-loaded at startup)
         self.tts = get_tts()
@@ -165,7 +164,8 @@ class ConversationHandler:
                 "type": "assistant_text",
                 "content": content,
                 "voice_instructions": response.voice_instructions,
-                "avatar_instructions": response.avatar_instructions
+                "avatar_instructions": response.avatar_instructions,
+                "state": response.state.model_dump() if response.state else None
             })
         except WebSocketDisconnect:
             console.print(f"[red]Client disconnected while sending response for session {self.session.session_id}[/red]")

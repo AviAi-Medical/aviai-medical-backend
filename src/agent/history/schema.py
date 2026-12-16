@@ -12,12 +12,16 @@ class ConversationHistoryContent(BaseModel):
     avatar_instructions: str
     llm_time: float
     tts_time: float
+    # Patient state after this turn (absent in older transcripts)
+    mood: Optional[str] = None
+    attitude: Optional[str] = None
+    rapport_level: Optional[int] = None
 
 class ConversationHistoryResponse(BaseModel):
     conversation_history_id: str
     session_id: str
-    llm_provider: str
-    model: str
+    llm_provider: Optional[str] = None
+    model: Optional[str] = None
     content: List[ConversationHistoryContent]
     timestamp: Optional[str] = None
 

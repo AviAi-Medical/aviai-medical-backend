@@ -6,6 +6,8 @@ import uuid
 from fastapi import HTTPException
 import pytz
 
+from scenario.record import validate_scenario_data
+
 
 def get_vietnam_timezone():
     return pytz.timezone("Asia/Ho_Chi_Minh")
@@ -22,12 +24,10 @@ class ScenarioService:
     def validate_scenario_data(self, data: Dict) -> None:
         required = [
             "scenario_name",
-            "scenario_text",
             "created_by",
-            "personal_characteristics",
-            "attitude_in_interview",
             "category",
-            "prompt_id"
+            "prompt_id",
+            "scenario_data",
         ]
 
         for field in required:
@@ -40,6 +40,10 @@ class ScenarioService:
                     status_code=400,
                     detail=f"Missing or empty required field: {field}",
                 )
+
+        error = validate_scenario_data(data["scenario_data"])
+        if error:
+            raise HTTPException(status_code=400, detail=error)
 
         if len(data["scenario_name"]) < 3:
             raise HTTPException(
@@ -62,12 +66,9 @@ class ScenarioService:
         scenario = Scenario(
             scenario_id=str(uuid.uuid4()),
             scenario_name=data["scenario_name"],
-            scenario_text=data["scenario_text"],
+            scenario_data=data["scenario_data"],
             created_by=data["created_by"],
             created_at=get_vietnam_time(),
-            personal_characteristics=data["personal_characteristics"],
-            attitude_in_interview=data["attitude_in_interview"],
-            rule_interview=data.get("rule_interview", ""),
             category=data["category"],
             prompt_id=data["prompt_id"]
         )
@@ -174,10 +175,7 @@ class ScenarioService:
 
         allowed = {
             "scenario_name",
-            "scenario_text",
-            "personal_characteristics",
-            "attitude_in_interview",
-            "rule_interview",
+            "scenario_data",
             "category",
             "times_chosen",
         }
@@ -190,6 +188,10 @@ class ScenarioService:
                 )
             if field == "character_gender" and value:
                 value = str(value).upper()
+            if field == "scenario_data":
+                error = validate_scenario_data(value)
+                if error:
+                    raise HTTPException(status_code=400, detail=error)
             setattr(scenario, field, value)
 
         self.db.commit()

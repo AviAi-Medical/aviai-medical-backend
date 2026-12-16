@@ -1,0 +1,51 @@
+{
+    "conversation_history_id": "e5f8acb8-6c54-4278-ac06-36e0b300ba18",
+    "session_id": "21cdcb3c-f79d-40dd-8b05-2b720371624c",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [
+        {
+            "timestamp": 1797321369.123011,
+            "datetime": "2026-12-15T14:56:09.123011+07:00",
+            "user_query": "Hello, can you tell me your name?",
+            "response": "Hi, yes, I'm Annette Stark.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, polite tone, neutral pace",
+            "avatar_instructions": "default",
+            "llm_time": 4.58,
+            "tts_time": 2.46,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        },
+        {
+            "timestamp": 1797321381.14158,
+            "datetime": "2026-12-15T14:56:21.141580+07:00",
+            "user_query": "How old are you?",
+            "response": "I'm 47.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, polite tone, neutral pace",
+            "avatar_instructions": "default",
+            "llm_time": 3.45,
+            "tts_time": 1.52,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        },
+        {
+            "timestamp": 1797321397.66672,
+            "datetime": "2026-12-15T14:56:37.666720+07:00",
+            "user_query": "Can you tell me your high and your way?",
+            "response": "Sorry, do you mean my height and weight? I'm about 165 cm and 65 kilos.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, polite tone, slightly curious",
+            "avatar_instructions": "default",
+            "llm_time": 4.62,
+            "tts_time": 4.51,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        }
+    ],
+    "timestamp": "2026-12-15T14:55:36.915663+07:00"
+}

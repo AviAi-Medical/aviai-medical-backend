@@ -8,6 +8,7 @@ from fastapi import UploadFile
 from pdfminer.high_level import extract_text as extract_pdf_text
 from docx import Document as DocxDocument
 
+from scenario.record import render_scenario_data
 from handlers.document_process.schema import DocumentExtractResp, DocumentLLMResp
 
 
@@ -58,48 +59,14 @@ async def extract_text_from_upload(upload_file: UploadFile) -> str:
     raise ValueError("Unsupported file type. Please upload a .txt, .pdf, or .docx file.")
 
 
-def _detect_section(line: str):
-    l = line.lower()
-    if "personal characteristics" in l:
-        return "personal_characteristics"
-    if "scenario" in l and "attitude" not in l:
-        return "scenario"
-    if "attitude in the interview" in l:
-        return "attitude_in_interview"
-    return None
-
-
-def _parse_sections(text: str):
-    sections = {
-        "personal_characteristics": [],
-        "scenario": [],
-        "attitude_in_interview": [],
-    }
-    current = None
-
-    for line in text.splitlines():
-        sec = _detect_section(line)
-        if sec:
-            current = sec
-            continue
-        if current:
-            sections[current].append(line)
-
-    return {k: "\n".join(v).strip() for k, v in sections.items()}
-
-
 async def process_document(upload_file: UploadFile) -> DocumentExtractResp:
     text = await extract_text_from_upload(upload_file)
 
-    parsed = await asyncio.to_thread(_parse_sections, text)
-
-    # ✅ Local Ollama call (no LangChain)
     llm_resp: DocumentLLMResp = await extract_metadata(text)
 
     return DocumentExtractResp(
-        personal_characteristics=parsed.get("personal_characteristics", ""),
-        scenario=parsed.get("scenario", ""),
-        attitude_in_interview=parsed.get("attitude_in_interview", ""),
+        scenario=render_scenario_data(llm_resp.scenario_data),
+        scenario_data=llm_resp.scenario_data,
         scenario_name=llm_resp.scenario_name,
         scenario_summary=llm_resp.scenario_summary,
         character_name=llm_resp.character_name,

@@ -30,6 +30,19 @@ class ConversationHistoryService:
     def get_by_id(self, conversation_id: str) -> Optional[ConversationHistory]:
         return self.db.query(ConversationHistory).filter(ConversationHistory.conversation_history_id == conversation_id).first()
     
+    def get_scenario_name(self, session_id: str) -> Optional[str]:
+        """Name of the scenario a session was run with (None if unknown)."""
+        row = (
+            self.db.query(Scenario.scenario_name)
+            .join(DBSession, DBSession.scenario_id == Scenario.scenario_id)
+            .filter(DBSession.session_id == session_id)
+            .first()
+        )
+        return row[0] if row else None
+
+    def get_conversation_history(self, conversation_id: str) -> Optional[ConversationHistory]:
+        return self.get_by_id(conversation_id)
+
     def get_all_conversation_histories(self) -> List[ConversationHistory]:
         return self.db.query(ConversationHistory).all()
     
@@ -79,8 +92,23 @@ class ConversationHistoryService:
         return result
 
     def create_conversation_history(self) -> bool:
-        """Save conversation history to a JSON file"""
+        """Save conversation history to a JSON file.
+
+        If a file already exists for this session (several handlers are created per
+        session: connect, conversation, disconnect) adopt it instead of overwriting,
+        otherwise the transcript recorded so far would be wiped.
+        """
         try:
+            existing_path = os.path.join(self.history_dir, f"{self.history_response.session_id}.json")
+            if os.path.exists(existing_path) and not self.history_response.content:
+                with open(existing_path, 'r', encoding='utf-8') as f:
+                    existing = json.load(f)
+                if existing.get("content"):
+                    self.history_response.conversation_history_id = existing["conversation_history_id"]
+                    self.history_response.content = existing["content"]
+                    self.history_response.timestamp = existing.get("timestamp", self.history_response.timestamp)
+                    return True
+
             history_data = {
                 "conversation_history_id": self.history_response.conversation_history_id,
                 "session_id": self.history_response.session_id,
@@ -112,7 +140,10 @@ class ConversationHistoryService:
                 voice_instructions=response_data.voice_instructions,
                 avatar_instructions=response_data.avatar_instructions,
                 llm_time=round(llm_time, 2),
-                tts_time=round(tts_time, 2)
+                tts_time=round(tts_time, 2),
+                mood=response_data.state.mood if response_data.state else None,
+                attitude=response_data.state.attitude if response_data.state else None,
+                rapport_level=response_data.state.rapport_level if response_data.state else None
             )
 
             # Append to history_response.content (the source of truth)
@@ -154,14 +185,14 @@ class ConversationHistoryService:
                 console.print(f"[red]✗ Conversation history did not save to DB[/red]")
                 return
 
-            conversation = ConversationHistory(
+            # merge = upsert, so saving the same session twice (connect + conversation
+            # sockets both clean up) updates the row instead of failing on the primary key
+            conversation = self.db.merge(ConversationHistory(
                 conversation_history_id=data.conversation_history_id,
                 session_id=data.session_id,
                 content=content_as_dicts,
                 timestamp=data.timestamp
-            )
-
-            self.db.add(conversation)
+            ))
             self.db.commit()
             # Don't refresh - session might be closed during cleanup
 
@@ -238,6 +269,11 @@ class ConversationHistoryService:
         # Add conversation details
         story.append(Paragraph("Conversation Information", heading_style))
         story.append(Paragraph(f"<b>Conversation ID:</b> {conversation_id}", normal_style))
+        scenario_name = conversation_data.get('scenario_name')
+        if scenario_name:
+            # escape &, <, > so the name can't break reportlab's mini-HTML parser
+            safe_name = str(scenario_name).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            story.append(Paragraph(f"<b>Scenario:</b> {safe_name}", normal_style))
         story.append(Paragraph(f"<b>Session ID:</b> {conversation_data['session_id']}", normal_style))
         story.append(Paragraph(f"<b>Timestamp:</b> {conversation_data['timestamp']}", normal_style))
         story.append(Spacer(1, 20))

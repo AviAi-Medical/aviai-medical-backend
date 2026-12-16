@@ -2,6 +2,7 @@ from sqlalchemy import JSON, Boolean, Column, Float, Integer, String, DateTime, 
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from database.config import Base
+from scenario.record import character_identity
 import enum
 import pytz
 from sqlalchemy.dialects.postgresql import UUID, JSONB
@@ -53,14 +54,13 @@ class Scenario(Base):
     __tablename__ = "scenario"
     scenario_id = Column(String, primary_key=True, index=True)
     scenario_name = Column(String)
-    personal_characteristics = Column(Text)
-    attitude_in_interview = Column(Text)
-    rule_interview = Column(Text)
     created_at = Column(DateTime, default=get_vietnam_time)
     times_chosen = Column(Integer, default=0)
     created_by = Column(String, ForeignKey("account.account_id", ondelete="RESTRICT"), nullable=False)
     prompt_id = Column(String, ForeignKey("prompt_template.template_id", ondelete="CASCADE"), nullable=True)
-    scenario_text = Column(String)
+    # Structured patient record (patient_identity / medical_history / medications ...).
+    # Source of truth fed to the AI; rendered to prompt text at runtime.
+    scenario_data = Column(JSON, nullable=False)
     category = Column(String)
     # relationship ONE-TO-MANY with other tables
     sessions = relationship("Session", back_populates="scenario", passive_deletes=True)
@@ -73,14 +73,12 @@ class Scenario(Base):
         return {
             "scenario_id": self.scenario_id,
             "scenario_name": self.scenario_name,
-            "personal_characteristics": self.personal_characteristics,
-            "attitude_in_interview": self.attitude_in_interview,
-            "rule_interview": self.rule_interview,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "times_chosen": self.times_chosen,
             "created_by": self.created_by,
             "prompt_id": self.prompt_id,
-            "scenario_text": self.scenario_text,
+            "scenario_data": self.scenario_data,
+            **character_identity(self.scenario_data),
             "category": self.category
         }
     

@@ -44,7 +44,7 @@ async def get_conversation_by_id(conversation_id: str, db: Session = Depends(get
 
 @router.get(
     "/session/{session_id}",
-    response_model=ConversationHistoryResponse,
+    response_model=List[ConversationHistoryResponse],
     responses={200: {"content": {"application/json": {"examples": {"default": {"value": conversation_history_example}}}}}}
 )
 async def get_conversation_session_id(session_id: str, db: Session = Depends(get_db)):
@@ -79,10 +79,11 @@ async def convert_conversation_to_pdf(conversation_id: str, db: Session = Depend
         # Prepare conversation data
         conversation_data = {
             "session_id": conversation.session_id,
+            "scenario_name": service.get_scenario_name(conversation.session_id),
             "content": conversation.content,
             "timestamp": convert_to_vietnam_time(conversation.timestamp).isoformat() if conversation.timestamp else None
         }
-        
+
         # Create PDF using service method
         pdf_bytes = service.create_pdf_from_conversation(conversation_data, conversation_id)
         

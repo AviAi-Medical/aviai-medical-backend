@@ -1,0 +1,23 @@
+{
+    "conversation_history_id": "a9f54671-06fe-4107-8212-82d5606d1cbb",
+    "session_id": "fb37a86a-c44a-4f82-9fc9-63ac9621977b",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [
+        {
+            "timestamp": 1797384136.120434,
+            "datetime": "2026-12-16T08:22:16.120434+07:00",
+            "user_query": "could you introduce yourself",
+            "response": "Sure, I'm Annette Stark. I'm 47 years old.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, polite tone, normal pace, slightly friendly",
+            "avatar_instructions": "default",
+            "llm_time": 4.28,
+            "tts_time": 5.01,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        }
+    ],
+    "timestamp": "2026-12-16T08:21:55.228545+07:00"
+}

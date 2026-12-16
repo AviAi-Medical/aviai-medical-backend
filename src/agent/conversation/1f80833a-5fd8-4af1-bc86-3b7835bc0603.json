@@ -1,0 +1,23 @@
+{
+    "conversation_history_id": "63dfe213-89f8-468e-a769-d7a5d9ac51f7",
+    "session_id": "1f80833a-5fd8-4af1-bc86-3b7835bc0603",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [
+        {
+            "timestamp": 1797320961.610931,
+            "datetime": "2026-12-15T14:49:21.610931+07:00",
+            "user_query": "Hello, can you tell me your name?",
+            "response": "Hello, yes, I'm Margaret Thompson.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, polite tone, speaking at a normal pace",
+            "avatar_instructions": "default",
+            "llm_time": 4.33,
+            "tts_time": 2.31,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        }
+    ],
+    "timestamp": "2026-12-15T14:49:06.844356+07:00"
+}

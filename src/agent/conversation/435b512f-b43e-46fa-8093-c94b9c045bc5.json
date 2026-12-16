@@ -1,0 +1,51 @@
+{
+    "conversation_history_id": "a13be621-e465-43a6-922f-d280f27fbeb6",
+    "session_id": "435b512f-b43e-46fa-8093-c94b9c045bc5",
+    "llm_provider": "val",
+    "model": "anthropic-claude-sonnet-5",
+    "content": [
+        {
+            "timestamp": 1797320672.149285,
+            "datetime": "2026-12-15T14:44:32.149285+07:00",
+            "user_query": "Hello, can you introduce yourself?",
+            "response": "Hello. I'm here for my appointment... I'd rather you tell me a bit about what this is for first, if that's alright.",
+            "user_emotion": "default",
+            "voice_instructions": "Speak calmly and politely, with a neutral, slightly reserved tone.",
+            "avatar_instructions": "default",
+            "llm_time": 6.75,
+            "tts_time": 4.86,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        },
+        {
+            "timestamp": 1797320700.431704,
+            "datetime": "2026-12-15T14:45:00.431704+07:00",
+            "user_query": "So, what is your full name?",
+            "response": "I'm sorry, could you tell me why you need that for now? I just want to understand what this is about first.",
+            "user_emotion": "default",
+            "voice_instructions": "Calm, slightly cautious tone, cooperative but a little guarded.",
+            "avatar_instructions": "default",
+            "llm_time": 8.77,
+            "tts_time": 3.39,
+            "mood": "neutral",
+            "attitude": "polite and cooperative",
+            "rapport_level": 3
+        },
+        {
+            "timestamp": 1797320725.595067,
+            "datetime": "2026-12-15T14:45:25.595067+07:00",
+            "user_query": "You come here to...  for...",
+            "response": "Sorry, I'm not quite following... could you explain that a bit more clearly? I just want to know what this appointment is actually about.",
+            "user_emotion": "default",
+            "voice_instructions": "Slightly puzzled tone, polite but a bit uncertain.",
+            "avatar_instructions": "default",
+            "llm_time": 6.29,
+            "tts_time": 4.13,
+            "mood": "slightly uneasy",
+            "attitude": "cautious",
+            "rapport_level": 2
+        }
+    ],
+    "timestamp": "2026-12-15T14:43:05.067154+07:00"
+}
