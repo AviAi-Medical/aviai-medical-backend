@@ -112,6 +112,7 @@ class LLMService:
                 resp_match = re.search(r'"response"\s*:\s*"((?:[^"\\]|\\.)*)"', content, re.DOTALL)
                 voice_match = re.search(r'"voice_instructions"\s*:\s*"((?:[^"\\]|\\.)*)"', content, re.DOTALL)
                 avatar_match = re.search(r'"avatar_instructions"\s*:\s*"((?:[^"\\]|\\.)*)"', content, re.DOTALL)
+                gesture_match = re.search(r'"gesture"\s*:\s*"([^"]*)"', content)
 
                 if resp_match:
                     resp_text = resp_match.group(1)
@@ -120,13 +121,14 @@ class LLMService:
                     resp_text = re.sub(r'\s+', ' ', resp_text).strip()
 
                     voice_text = voice_match.group(1) if voice_match else "neutral"
-                    avatar_text = avatar_match.group(1) if avatar_match else "default"
+                    avatar_text = avatar_match.group(1) if avatar_match else "neutral"
 
                     console.log(f"[green]Fallback extraction successful[/green]")
                     return LLMResponse(
                         response=resp_text,
                         avatar_instructions=avatar_text,
-                        voice_instructions=voice_text
+                        voice_instructions=voice_text,
+                        gesture=gesture_match.group(1) if gesture_match else "none"
                     )
             except Exception as fallback_error:
                 console.log(f"[red]Fallback failed: {fallback_error}[/red]")
@@ -160,7 +162,7 @@ class LLMService:
             del get_session_history(self.session_id).messages[-2:]
             return LLMResponse(
                 response="I'm sorry, could you please repeat your question?",
-                avatar_instructions="default",
+                avatar_instructions="neutral",
                 voice_instructions="Speak with a calm, professional tone",
                 state=SimulationState(**self.state)
             )

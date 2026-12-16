@@ -4,8 +4,6 @@ from agent.prompt.service import PromptService
 from agent.prompt.templates import STATIC_PROMPT, OUTPUT_JSON_RULES
 from scenario.record import (
     RECORD_FIDELITY_RULES,
-    format_state,
-    initial_state,
     render_scenario_data,
     render_simulation_rules,
 )
@@ -66,24 +64,9 @@ class PromptBuilder:
             self.system_prompt += "\n\n" + RECORD_FIDELITY_RULES
         self.system_prompt += "\n\n" + render_simulation_rules(scenario_data)
 
-        # Print exactly what the model will receive (before brace-escaping), once per interview
-        self._log_full_prompt(self.system_prompt, scenario_data)
-
         # Escape any remaining curly braces for LangChain template compatibility
         # LangChain interprets {} as template variables, so we need {{ and }} for literal braces
         self.system_prompt = self.system_prompt.replace("{", "{{").replace("}", "}}")
-
-    @staticmethod
-    def _log_full_prompt(system_prompt: str, scenario_data: dict | None) -> None:
-        # markup=False: the prompt contains [Square Brackets] that rich would treat as markup
-        bar = "=" * 30
-        console.print(f"{bar} FULL PROMPT: SYSTEM MESSAGE 1 {bar}", style="bold magenta", markup=False)
-        console.print(system_prompt, markup=False, highlight=False)
-        console.print(f"{bar} FULL PROMPT: SYSTEM MESSAGE 2 (output rules) {bar}", style="bold magenta", markup=False)
-        console.print(OUTPUT_JSON_RULES.replace("{{", "{").replace("}}", "}"), markup=False, highlight=False)
-        console.print(f"{bar} FULL PROMPT: SYSTEM MESSAGE 3 (sent every turn) {bar}", style="bold magenta", markup=False)
-        console.print("[Your Current State]\n" + format_state(initial_state(scenario_data)) + "  (updates each turn)", markup=False, highlight=False)
-        console.print(f"{bar} END FULL PROMPT {bar}", style="bold magenta", markup=False)
 
     def build(self) -> ChatPromptTemplate:
         """

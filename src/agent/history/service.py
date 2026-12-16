@@ -139,6 +139,7 @@ class ConversationHistoryService:
                 user_emotion="default",
                 voice_instructions=response_data.voice_instructions,
                 avatar_instructions=response_data.avatar_instructions,
+                gesture=response_data.gesture,
                 llm_time=round(llm_time, 2),
                 tts_time=round(tts_time, 2),
                 mood=response_data.state.mood if response_data.state else None,

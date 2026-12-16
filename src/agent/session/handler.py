@@ -165,6 +165,7 @@ class ConversationHandler:
                 "content": content,
                 "voice_instructions": response.voice_instructions,
                 "avatar_instructions": response.avatar_instructions,
+                "gesture": response.gesture,
                 "state": response.state.model_dump() if response.state else None
             })
         except WebSocketDisconnect:

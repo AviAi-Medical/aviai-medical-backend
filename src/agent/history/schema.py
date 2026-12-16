@@ -10,6 +10,8 @@ class ConversationHistoryContent(BaseModel):
     user_emotion: str
     voice_instructions: str
     avatar_instructions: str
+    # Absent in older transcripts
+    gesture: Optional[str] = None
     llm_time: float
     tts_time: float
     # Patient state after this turn (absent in older transcripts)
